@@ -9,16 +9,16 @@
     el.textContent = priceDisplay;
   });
   document.querySelectorAll(".js-pkg-name").forEach((el) => {
-    el.textContent = cfg.packageFileName || "GhatsOfSilence-v8-Windows-x64.zip";
+    el.textContent = cfg.packageFileName || "GhatsOfSilence-Setup-v8.exe";
   });
   document.querySelectorAll(".js-pkg-size").forEach((el) => {
-    el.textContent = cfg.packageSizeLabel || "216.9 MB";
+    el.textContent = cfg.packageSizeLabel || "205.1 MB";
   });
   document.querySelectorAll(".js-pkg-sha").forEach((el) => {
     el.textContent = cfg.packageSha256 || "";
   });
   document.querySelectorAll(".js-edition-text").forEach((el) => {
-    el.textContent = cfg.edition || "v8 Grand Expedition — Windows PC (64-bit)";
+    el.textContent = cfg.edition || "v8 Grand Expedition — Windows PC (64-bit) Setup";
   });
   document.querySelectorAll(".js-publisher").forEach((el) => {
     el.textContent = cfg.publisherName || "CS GROUP (Neeraj Narwariya • eric@7)";

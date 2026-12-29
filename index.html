@@ -95,7 +95,7 @@
             <div class="edition-title-row">
               <div>
                 <h2>Digital Standard Edition</h2>
-                <p class="muted">Native Windows Executable Archive</p>
+                <p class="muted">Single-Click Windows PC Installer</p>
               </div>
               <div class="price-box">
                 <span class="price-label">ONE-TIME</span>
@@ -104,10 +104,10 @@
             </div>
 
             <ul class="check-list">
-              <li>Complete standalone build (<code class="mono js-pkg-name">GhatsOfSilence-v8-Windows-x64.zip</code>)</li>
-              <li>Instant extract &amp; launch — zero DRM or always-online lock</li>
+              <li>Single standalone installer (<code class="mono js-pkg-name">GhatsOfSilence-Setup-v8.exe</code>) — no zip needed</li>
+              <li>Embedded game runtime with Desktop &amp; Start Menu shortcut — zero DRM</li>
               <li>Includes Terrain3D high-detail valley, 4x4 Jeep &amp; Monsoon Finale</li>
-              <li>Supports UPI, RuPay, Cards &amp; NetBanking once gateway is linked</li>
+              <li>Supports automated UPI, RuPay, Cards &amp; NetBanking once gateway is linked</li>
             </ul>
 
             <button class="btn btn-gold btn-block js-buy-trigger" type="button">
@@ -116,8 +116,8 @@
 
             <div class="checksum-bar">
               <div>
-                <span class="checksum-label">ARCHIVE SIZE</span>
-                <strong class="js-pkg-size">216.9 MB</strong>
+                <span class="checksum-label">INSTALLER SIZE</span>
+                <strong class="js-pkg-size">205.1 MB</strong>
               </div>
               <button class="btn-link js-copy-sha" type="button" title="Copy SHA-256 checksum">Copy SHA-256</button>
             </div>
@@ -264,11 +264,11 @@
             </div>
 
             <div class="spec-card">
-              <h3>3-Step Download &amp; Launch</h3>
+              <h3>3-Step Download &amp; Install</h3>
               <ol>
-                <li>Complete your <strong>₹50 INR</strong> purchase via the authorized checkout link.</li>
-                <li>Extract <code class="mono">GhatsOfSilence-v8-Windows-x64.zip</code> into any local folder (keep <code class="mono">.exe</code>, <code class="mono">.pck</code>, and <code class="mono">.dll</code> together).</li>
-                <li>Double-click <code class="mono">GhatsOfSilence.exe</code> and embark from Basecamp Bluff.</li>
+                <li>Complete your automated <strong>₹50 INR</strong> purchase via the authorized checkout link.</li>
+                <li>Run <code class="mono">GhatsOfSilence-Setup-v8.exe</code> and follow the quick Setup Wizard (no manual zip extraction or loose files required).</li>
+                <li>Click the <strong>Ghats of Silence</strong> Desktop or Start Menu shortcut and play offline.</li>
               </ol>
             </div>
           </div>
@@ -279,9 +279,9 @@
     <section class="cta-banner">
       <div class="container cta-inner">
         <div>
-          <span class="kicker">INDIE PC RELEASE • DRM-FREE ARCHIVE</span>
+          <span class="kicker">INDIE PC RELEASE • DRM-FREE INSTALLER</span>
           <h2>Ready to Explore the Western Ghats?</h2>
-          <p>Own the complete v8 Grand Expedition Windows build for a flat <strong>₹50 INR</strong> — no subscriptions, microtransactions, or online launcher bloat.</p>
+          <p>Own the complete v8 Grand Expedition Windows installer for a flat <strong>₹50 INR</strong> — no subscriptions, microtransactions, or online launcher bloat.</p>
         </div>
         <div class="cta-actions">
           <button class="btn btn-gold btn-lg js-buy-trigger" type="button">
@@ -317,30 +317,29 @@
 
       <div class="order-summary">
         <div>
-          <span>Digital License + Standalone Archive</span>
-          <small class="mono js-pkg-name">GhatsOfSilence-v8-Windows-x64.zip</small>
+          <span>Digital License + Windows Setup Installer</span>
+          <small class="mono js-pkg-name">GhatsOfSilence-Setup-v8.exe</small>
         </div>
         <strong class="price-highlight js-price-tag">₹50</strong>
       </div>
 
       <div id="checkoutConfiguredBox" class="gateway-box" hidden>
-        <p>You will be redirected to our encrypted checkout partner to complete your <strong>₹50 INR</strong> payment (UPI / Cards / NetBanking) and unlock your private download link.</p>
-        <a id="checkoutRedirectBtn" class="btn btn-gold btn-block" href="#" target="_blank" rel="noopener noreferrer">Proceed to Secure ₹50 Checkout →</a>
+        <p>You will be redirected to our encrypted checkout partner to complete your <strong>₹50 INR</strong> payment (UPI / Cards / NetBanking) and automatically receive your private installer download.</p>
+        <a id="checkoutRedirectBtn" class="btn btn-gold btn-block" href="#" target="_blank" rel="noopener noreferrer">Proceed to Automated ₹50 Checkout →</a>
       </div>
 
       <div id="checkoutPendingBox" class="gateway-box gateway-pending">
-        <strong>Checkout Opening Soon — Gateway Activation Pending</strong>
+        <strong>Automated Checkout Opening Soon — Gateway Setup Pending</strong>
         <p>
-          To protect paid buyers, direct unauthenticated downloads are disabled on this public page.
-          Storefront administrator: paste your live <strong>Razorpay Payment Page</strong> (UPI/INR) or <strong>Stripe Payment Link</strong> into
-          <code class="mono">store-config.js</code> (<code class="mono">checkoutUrl</code>) pointing post-payment redirect to your private archive fulfillment URL.
+          To verify UPI/card payments automatically without exposing free downloads, link an automated ₹0/month checkout provider (such as <strong>Razorpay Payment Pages</strong>, <strong>Cosmofeed/Topmate</strong>, or <strong>Cloudflare Worker + R2</strong>) inside
+          <code class="mono">store-config.js</code> (<code class="mono">checkoutUrl</code>).
         </p>
       </div>
 
       <div class="modal-meta">
         <div>
-          <span>Archive Size</span>
-          <strong class="js-pkg-size">216.9 MB (227,400,702 bytes)</strong>
+          <span>Installer Size</span>
+          <strong class="js-pkg-size">205.1 MB (215,093,457 bytes)</strong>
         </div>
         <div>
           <span>Official Support</span>
@@ -348,7 +347,7 @@
         </div>
         <div>
           <span>SHA-256 Checksum</span>
-          <code class="mono small-hash js-pkg-sha">63D284BEEB583224E70672D3C719EDE554593C21CC2BFC79247217C83A380062</code>
+          <code class="mono small-hash js-pkg-sha">AA0B60E4F3F74BC5D87894A43A2F74EFFBF922609DB015C865226137403B8D1C</code>
         </div>
       </div>
 
@@ -366,11 +365,11 @@
       <h2 id="termsModalTitle">Purchase Terms, EULA &amp; Third-Party Credits</h2>
       <div class="terms-scroll">
         <h3>1. Digital Purchase &amp; License Grant</h3>
-        <p>Purchasing <em>Ghats of Silence (v8 Grand Expedition)</em> for <strong>₹50 INR</strong> grants a personal, non-exclusive, non-transferable license to download, extract, and execute the compiled Windows 64-bit build on PC hardware you own or operate.</p>
-        <p>Redistributing, uploading, reselling, mirroring, or extracting raw character/bird packs outside the compiled executable is prohibited.</p>
+        <p>Purchasing <em>Ghats of Silence (v8 Grand Expedition)</em> for <strong>₹50 INR</strong> grants a personal, non-exclusive, non-transferable license to download, install, and execute the compiled Windows 64-bit game on PC hardware you own or operate.</p>
+        <p>Redistributing, uploading, reselling, mirroring, or reverse-engineering/extracting assets or scripts from the executable is prohibited.</p>
 
         <h3>2. Offline Play &amp; Checksum Integrity</h3>
-        <p>No launcher, account wall, or online activation is required once extracted. Compare your archive with the official SHA-256 digest displayed on this page before running <code class="mono">GhatsOfSilence.exe</code>. For purchase or installation assistance, contact <a class="js-support-link" href="mailto:nnote2331@gmail.com">nnote2331@gmail.com</a>.</p>
+        <p>No launcher, account wall, or online activation is required once installed. Compare your installer with the official SHA-256 digest displayed on this page before running <code class="mono">GhatsOfSilence-Setup-v8.exe</code>. For purchase or installation assistance, contact <a class="js-support-link" href="mailto:nnote2331@gmail.com">nnote2331@gmail.com</a>.</p>
 
         <h3>3. Open-Source &amp; CC0 Attributions</h3>
         <ul>

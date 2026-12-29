@@ -2,14 +2,14 @@
  * Ghats of Silence — Storefront Configuration
  * ------------------------------------------------------------
  * SECURITY & DELIVERY NOTE:
- * Never place a free direct download URL to GhatsOfSilence-v8-Windows-x64.zip
+ * Never place a free direct download URL to GhatsOfSilence-Setup-v8.exe
  * inside client-side JS or this public repository. Use a hosted payment checkout
  * (Razorpay Payment Page / Stripe Payment Link) that reveals your private digital
  * fulfillment link only AFTER payment succeeds.
  */
 window.STORE_CONFIG = {
   gameTitle: "Ghats of Silence",
-  edition: "v8 Grand Expedition — Windows PC (64-bit)",
+  edition: "v8 Grand Expedition — Windows PC (64-bit) Setup",
   priceInr: 50,
   currencySymbol: "₹",
   currencyCode: "INR",
@@ -22,10 +22,10 @@ window.STORE_CONFIG = {
    */
   checkoutUrl: "",
 
-  packageFileName: "GhatsOfSilence-v8-Windows-x64.zip",
-  packageSizeLabel: "216.9 MB (227,400,702 bytes)",
+  packageFileName: "GhatsOfSilence-Setup-v8.exe",
+  packageSizeLabel: "205.1 MB (215,093,457 bytes)",
   packageVersion: "v8.0",
-  packageSha256: "63D284BEEB583224E70672D3C719EDE554593C21CC2BFC79247217C83A380062",
+  packageSha256: "AA0B60E4F3F74BC5D87894A43A2F74EFFBF922609DB015C865226137403B8D1C",
 
   publisherName: "CS GROUP (Neeraj Narwariya • eric@7)",
   supportEmail: "nnote2331@gmail.com",
