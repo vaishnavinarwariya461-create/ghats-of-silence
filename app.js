@@ -12,7 +12,7 @@
     el.textContent = cfg.packageFileName || "GhatsOfSilence-Setup-v8.exe";
   });
   document.querySelectorAll(".js-pkg-size").forEach((el) => {
-    el.textContent = cfg.packageSizeLabel || "205.1 MB";
+    el.textContent = cfg.packageSizeLabel || "203.1 MB";
   });
   document.querySelectorAll(".js-pkg-sha").forEach((el) => {
     el.textContent = cfg.packageSha256 || "";
@@ -34,20 +34,130 @@
   }
 
   // Configure checkout gateway state cleanly without faking payment or leaking free builds
+  const workerBox = document.getElementById("workerCheckoutBox");
   const checkoutBox = document.getElementById("checkoutConfiguredBox");
   const pendingBox = document.getElementById("checkoutPendingBox");
   const redirectBtn = document.getElementById("checkoutRedirectBtn");
+  const workerApiUrl = typeof cfg.workerApiUrl === "string" ? cfg.workerApiUrl.trim().replace(/\/+$/, "") : "";
+  const hasWorkerUrl = /^https?:\/\//i.test(workerApiUrl);
   const hasCheckoutUrl = typeof cfg.checkoutUrl === "string" && /^https?:\/\//i.test(cfg.checkoutUrl.trim());
 
-  if (checkoutBox && pendingBox && redirectBtn) {
-    if (hasCheckoutUrl) {
+  if (workerBox && checkoutBox && pendingBox && redirectBtn) {
+    if (hasWorkerUrl) {
+      workerBox.hidden = false;
+      checkoutBox.hidden = true;
+      pendingBox.hidden = true;
+    } else if (hasCheckoutUrl) {
       redirectBtn.href = cfg.checkoutUrl.trim();
+      workerBox.hidden = true;
       checkoutBox.hidden = false;
       pendingBox.hidden = true;
     } else {
+      workerBox.hidden = true;
       checkoutBox.hidden = true;
       pendingBox.hidden = false;
     }
+  }
+
+  let razorpaySdkPromise = null;
+  function loadRazorpaySdk() {
+    if (window.Razorpay) return Promise.resolve(window.Razorpay);
+    if (razorpaySdkPromise) return razorpaySdkPromise;
+    razorpaySdkPromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://checkout.razorpay.com/v1/checkout.js";
+      script.async = true;
+      script.onload = () => resolve(window.Razorpay);
+      script.onerror = () => reject(new Error("Could not load Razorpay Checkout SDK"));
+      document.head.appendChild(script);
+    });
+    return razorpaySdkPromise;
+  }
+
+  const workerPayBtn = document.getElementById("workerPayBtn");
+  const workerStatusMsg = document.getElementById("workerStatusMsg");
+  const workerSuccessBox = document.getElementById("workerSuccessBox");
+  const workerDownloadLink = document.getElementById("workerDownloadLink");
+  const buyerEmailInput = document.getElementById("buyerEmailInput");
+
+  function setWorkerStatus(text, isError) {
+    if (!workerStatusMsg) return;
+    workerStatusMsg.textContent = text;
+    workerStatusMsg.classList.toggle("is-error", Boolean(isError));
+    workerStatusMsg.hidden = !text;
+  }
+
+  if (workerPayBtn && hasWorkerUrl) {
+    workerPayBtn.addEventListener("click", async () => {
+      workerPayBtn.disabled = true;
+      if (workerSuccessBox) workerSuccessBox.hidden = true;
+      setWorkerStatus("Creating secure ₹50 order...", false);
+      try {
+        const email = buyerEmailInput ? buyerEmailInput.value.trim() : "";
+        const [orderRes, RazorpayCtor] = await Promise.all([
+          fetch(`${workerApiUrl}/api/create-order`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email })
+          }),
+          loadRazorpaySdk()
+        ]);
+        if (!orderRes.ok) {
+          throw new Error("Could not initialize ₹50 order with checkout server.");
+        }
+        const orderData = await orderRes.json();
+        setWorkerStatus("Complete UPI or card payment in the popup...", false);
+
+        const rzp = new RazorpayCtor({
+          key: orderData.keyId,
+          amount: orderData.amount,
+          currency: orderData.currency,
+          name: cfg.gameTitle || "Ghats of Silence",
+          description: cfg.edition || "v8 Grand Expedition (Windows Setup)",
+          order_id: orderData.orderId,
+          prefill: email ? { email } : undefined,
+          theme: { color: "#d9ab4e" },
+          modal: {
+            ondismiss: () => {
+              workerPayBtn.disabled = false;
+              setWorkerStatus("Payment cancelled.", false);
+            }
+          },
+          handler: async (response) => {
+            setWorkerStatus("Verifying payment signature...", false);
+            try {
+              const verifyRes = await fetch(`${workerApiUrl}/api/verify-payment`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  razorpay_order_id: response.razorpay_order_id,
+                  razorpay_payment_id: response.razorpay_payment_id,
+                  razorpay_signature: response.razorpay_signature
+                })
+              });
+              if (!verifyRes.ok) {
+                throw new Error("Payment verification failed. Contact nnote2331@gmail.com with your receipt.");
+              }
+              const verified = await verifyRes.json();
+              if (workerDownloadLink && workerSuccessBox) {
+                workerDownloadLink.href = verified.downloadUrl;
+                workerSuccessBox.hidden = false;
+              }
+              setWorkerStatus("", false);
+              window.location.assign(verified.downloadUrl);
+            } catch (verifyErr) {
+              setWorkerStatus(verifyErr.message || "Verification error.", true);
+            } finally {
+              workerPayBtn.disabled = false;
+            }
+          }
+        });
+        rzp.open();
+      } catch (err) {
+        setWorkerStatus(err.message || "Checkout unavailable.", true);
+        workerPayBtn.disabled = false;
+      }
+    });
   }
 
   // Mobile nav toggle

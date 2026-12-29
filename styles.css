@@ -977,3 +977,47 @@ kbd {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.field-label {
+  display: block;
+  margin-top: 12px;
+  margin-bottom: 5px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.checkout-input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
+.checkout-input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.status-msg {
+  margin-top: 10px;
+  font-size: 0.86rem;
+  color: var(--gold-bright);
+}
+
+.status-msg.is-error {
+  color: #f28b82;
+}
+
+.success-box {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: grid;
+  gap: 8px;
+}

@@ -4,8 +4,8 @@
  * SECURITY & DELIVERY NOTE:
  * Never place a free direct download URL to GhatsOfSilence-Setup-v8.exe
  * inside client-side JS or this public repository. Use a hosted payment checkout
- * (Razorpay Payment Page / Stripe Payment Link) that reveals your private digital
- * fulfillment link only AFTER payment succeeds.
+ * (Razorpay Payment Page, Cosmofeed, or Cloudflare Worker + R2) that reveals
+ * your private digital fulfillment link only AFTER payment succeeds.
  */
 window.STORE_CONFIG = {
   gameTitle: "Ghats of Silence",
@@ -15,17 +15,25 @@ window.STORE_CONFIG = {
   currencyCode: "INR",
 
   /**
-   * Paste your live payment link below when ready to accept live ₹50 UPI/Card payments:
-   * - Razorpay Payment Page (recommended for India ₹50 UPI): "https://rzp.io/l/your-page-id"
-   * - Stripe Payment Link: "https://buy.stripe.com/your-link-id"
-   * Leave as "" until your gateway + post-payment delivery link are configured.
+   * AUTOMATED CHECKOUT OPTIONS (pick ONE when ready; ₹0 monthly cost):
+   *
+   * Option A — Custom On-Site Razorpay UPI + Cloudflare R2 Worker (Recommended):
+   *   Deploy C:\GhatsOfSilence\checkout-worker and paste your live Worker base URL below
+   *   e.g. "https://ghats-of-silence-checkout.yourname.workers.dev"
+   */
+  workerApiUrl: "",
+
+  /**
+   * Option B — Hosted Checkout Page Fallback:
+   *   Paste a Razorpay Payment Page ("https://rzp.io/l/...") or Cosmofeed/Topmate URL.
+   * Leave both empty ("") until your gateway + private file host are live.
    */
   checkoutUrl: "",
 
   packageFileName: "GhatsOfSilence-Setup-v8.exe",
-  packageSizeLabel: "205.1 MB (215,093,457 bytes)",
+  packageSizeLabel: "203.1 MB (212,942,645 bytes)",
   packageVersion: "v8.0",
-  packageSha256: "AA0B60E4F3F74BC5D87894A43A2F74EFFBF922609DB015C865226137403B8D1C",
+  packageSha256: "D7135ED058D5FFDA0F01EC19B66510C918D083413575437A2C98D133FE11D834",
 
   publisherName: "CS GROUP (Neeraj Narwariya • eric@7)",
   supportEmail: "nnote2331@gmail.com",

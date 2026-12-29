@@ -117,7 +117,7 @@
             <div class="checksum-bar">
               <div>
                 <span class="checksum-label">INSTALLER SIZE</span>
-                <strong class="js-pkg-size">205.1 MB</strong>
+                <strong class="js-pkg-size">203.1 MB</strong>
               </div>
               <button class="btn-link js-copy-sha" type="button" title="Copy SHA-256 checksum">Copy SHA-256</button>
             </div>
@@ -323,6 +323,19 @@
         <strong class="price-highlight js-price-tag">₹50</strong>
       </div>
 
+      <div id="workerCheckoutBox" class="gateway-box" hidden>
+        <p>Pay <strong>₹50 INR</strong> via UPI (GPay, PhonePe, Paytm), Cards, or NetBanking. Download unlocks automatically after bank verification.</p>
+        <label class="field-label" for="buyerEmailInput">Receipt Email (optional)</label>
+        <input id="buyerEmailInput" class="checkout-input" type="email" placeholder="you@example.com" autocomplete="email" />
+        <button id="workerPayBtn" class="btn btn-gold btn-block" type="button">Pay ₹50 Automatically (UPI / Card)</button>
+        <p id="workerStatusMsg" class="status-msg" hidden></p>
+        <div id="workerSuccessBox" class="success-box" hidden>
+          <strong>Payment Verified — Ready to Download</strong>
+          <a id="workerDownloadLink" class="btn btn-gold btn-block" href="#">Download GhatsOfSilence-Setup-v8.exe</a>
+          <small class="muted">Private single-buyer link valid for 15 minutes.</small>
+        </div>
+      </div>
+
       <div id="checkoutConfiguredBox" class="gateway-box" hidden>
         <p>You will be redirected to our encrypted checkout partner to complete your <strong>₹50 INR</strong> payment (UPI / Cards / NetBanking) and automatically receive your private installer download.</p>
         <a id="checkoutRedirectBtn" class="btn btn-gold btn-block" href="#" target="_blank" rel="noopener noreferrer">Proceed to Automated ₹50 Checkout →</a>
@@ -331,15 +344,15 @@
       <div id="checkoutPendingBox" class="gateway-box gateway-pending">
         <strong>Automated Checkout Opening Soon — Gateway Setup Pending</strong>
         <p>
-          To verify UPI/card payments automatically without exposing free downloads, link an automated ₹0/month checkout provider (such as <strong>Razorpay Payment Pages</strong>, <strong>Cosmofeed/Topmate</strong>, or <strong>Cloudflare Worker + R2</strong>) inside
-          <code class="mono">store-config.js</code> (<code class="mono">checkoutUrl</code>).
+          To verify UPI/card payments automatically without exposing free downloads, link an automated ₹0/month checkout provider (such as your <strong>Cloudflare Worker + Razorpay</strong> backend in <code class="mono">workerApiUrl</code>, or a <strong>Razorpay Payment Page / Cosmofeed</strong> link in <code class="mono">checkoutUrl</code>) inside
+          <code class="mono">store-config.js</code>.
         </p>
       </div>
 
       <div class="modal-meta">
         <div>
           <span>Installer Size</span>
-          <strong class="js-pkg-size">205.1 MB (215,093,457 bytes)</strong>
+          <strong class="js-pkg-size">203.1 MB (212,942,645 bytes)</strong>
         </div>
         <div>
           <span>Official Support</span>
@@ -347,7 +360,7 @@
         </div>
         <div>
           <span>SHA-256 Checksum</span>
-          <code class="mono small-hash js-pkg-sha">AA0B60E4F3F74BC5D87894A43A2F74EFFBF922609DB015C865226137403B8D1C</code>
+          <code class="mono small-hash js-pkg-sha">D7135ED058D5FFDA0F01EC19B66510C918D083413575437A2C98D133FE11D834</code>
         </div>
       </div>
 
