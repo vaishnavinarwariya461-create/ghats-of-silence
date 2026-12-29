@@ -21,7 +21,12 @@
     el.textContent = cfg.edition || "v8 Grand Expedition — Windows PC (64-bit)";
   });
   document.querySelectorAll(".js-publisher").forEach((el) => {
-    el.textContent = cfg.publisherName || "Vaishnavi Studios";
+    el.textContent = cfg.publisherName || "CS GROUP (Neeraj Narwariya • eric@7)";
+  });
+  document.querySelectorAll(".js-support-link").forEach((el) => {
+    const email = (cfg.supportEmail || "nnote2331@gmail.com").trim();
+    el.textContent = email;
+    el.setAttribute("href", `mailto:${email}`);
   });
   const yearNow = document.getElementById("yearNow");
   if (yearNow) {

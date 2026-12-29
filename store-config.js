@@ -27,7 +27,7 @@ window.STORE_CONFIG = {
   packageVersion: "v8.0",
   packageSha256: "63D284BEEB583224E70672D3C719EDE554593C21CC2BFC79247217C83A380062",
 
-  publisherName: "Vaishnavi Studios",
-  supportEmail: "",
+  publisherName: "CS GROUP (Neeraj Narwariya • eric@7)",
+  supportEmail: "nnote2331@gmail.com",
   repoUrl: "https://github.com/vaishnavinarwariya461-create/ghats-of-silence"
 };

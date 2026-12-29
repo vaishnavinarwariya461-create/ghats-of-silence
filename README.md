@@ -1,7 +1,9 @@
 # Ghats of Silence — Official Storefront (`v8 Grand Expedition`)
 
-This repository hosts the public storefront and showcase website for **Ghats of Silence**, a native Windows 64-bit third-person action-adventure built with Godot 4.8 (Forward+ Vulkan), Jolt Physics, and Terrain3D.
+This repository hosts the public storefront and showcase website for **Ghats of Silence** by **CS GROUP (Neeraj Narwariya • eric@7)**, a native Windows 64-bit third-person action-adventure built with Godot 4.8 (Forward+ Vulkan), Jolt Physics, and Terrain3D.
 
+- **Publisher:** `CS GROUP (Neeraj Narwariya • eric@7)`
+- **Support Email:** `nnote2331@gmail.com`
 - **Edition:** `v8 Grand Expedition (Windows 64-bit)`
 - **Price:** ₹50 INR (one-time DRM-free digital license)
 - **Archive Checksum (SHA-256):** `63D284BEEB583224E70672D3C719EDE554593C21CC2BFC79247217C83A380062`

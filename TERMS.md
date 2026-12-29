@@ -3,8 +3,10 @@
 Last updated: 2026-12-28
 
 ## 1. Digital Edition License (EULA)
+- **Publisher / Studio:** CS GROUP (Neeraj Narwariya • eric@7)
 - **Product:** *Ghats of Silence — v8 Grand Expedition* (Native Windows 64-bit PC Build)
 - **Price:** ₹50 INR (one-time purchase per individual buyer)
+- **Support Contact:** nnote2331@gmail.com
 - **Grant of License:** Upon completed payment through the authorized checkout provider configured on this storefront, the buyer receives a non-exclusive, non-transferable, personal license to download, extract, and play the compiled Windows executable (`GhatsOfSilence.exe`) and accompanying game data archive on PC hardware owned or controlled by the buyer.
 - **Restrictions:**
   - You may **not** redistribute, re-upload, resell, mirror, or publicly share the paid archive (`GhatsOfSilence-v8-Windows-x64.zip`), executable (`GhatsOfSilence.exe`), or game pack (`GhatsOfSilence.pck`) without written permission from the publisher.
