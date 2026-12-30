@@ -6,14 +6,14 @@ This repository hosts the public storefront and showcase website for **Ghats of 
 - **Support Email:** `nnote2331@gmail.com`
 - **Editions:** `v8 Grand Expedition (Windows PC .exe & Android ARM64 .apk — Option B per-platform checkout)`
 - **Price:** ₹50 INR per platform license (DRM-free offline play)
-- **Windows Setup (`GhatsOfSilence-Setup-v8.exe`) SHA-256:** `702371474008A3DF9177992E93B645A186C110F955C200B13567E81B5A90D350`
-- **Android APK (`GhatsOfSilence-v8-Android.apk`) SHA-256:** `D71D3245BC51114C512683CEE5B836F9E8EEC784F9FEC119302513E30BF06FDD`
+- **Windows Setup (`GhatsOfSilence-Setup-v8.exe`) SHA-256:** `04FD248149E6457F3CA5E3D96BEB7FCB96F1BDE52053B030EC9FC7F94E90BD12`
+- **Android APK (`GhatsOfSilence-v8-Android.apk`) SHA-256:** `BCD9B717FE6A4F2D9496FE324AEA9E9E3E83F5295B1F824E94EBF042D76A9DAF`
 
 ## Notice Regarding Game Binaries
 The commercial AES-256 encrypted Windows installer (`GhatsOfSilence-Setup-v8.exe`), Android APK (`GhatsOfSilence-v8-Android.apk`), and game project source files are intentionally **not** stored in this public repository.
 
 ### Storefront Owner Setup (Automated ₹50 UPI + Auto Download)
-1. Upload both `GhatsOfSilence-Setup-v8.exe` (`195.6 MB`) and `GhatsOfSilence-v8-Android.apk` (`212.1 MB`) to your private **Cloudflare R2 (`ghats-of-silence-private`)** bucket.
+1. Upload both `GhatsOfSilence-Setup-v8.exe` (`195.3 MB`) and `GhatsOfSilence-v8-Android.apk` (`212.2 MB`) to your private **Cloudflare R2 (`ghats-of-silence-private`)** bucket.
 2. Ensure Razorpay `RAZORPAY_KEY_ID` & `RAZORPAY_KEY_SECRET` secrets are active in your Cloudflare Worker (`ghats-of-silence-checkout`).
 3. Buyers select Windows PC or Android Mobile before Razorpay checkout, and the Worker issues a 15-minute signed download URL locked to the purchased build.
 
