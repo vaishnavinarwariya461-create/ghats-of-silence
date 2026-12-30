@@ -3,23 +3,81 @@
 
   const cfg = window.STORE_CONFIG || {};
   const priceDisplay = `${cfg.currencySymbol || "₹"}${cfg.priceInr || 50}`;
+  const fallbackPlatforms = {
+    windows: {
+      id: "windows",
+      label: "Windows PC (64-bit) Setup",
+      badge: "WINDOWS 10 / 11 (64-BIT)",
+      packageFileName: cfg.packageFileName || "GhatsOfSilence-Setup-v8.exe",
+      packageSizeLabel: cfg.packageSizeLabel || "203.1 MB",
+      packageSha256: cfg.packageSha256 || ""
+    },
+    android: {
+      id: "android",
+      label: "Android Mobile (ARM64) APK",
+      badge: "ANDROID 10+ (ARM64)",
+      packageFileName: "GhatsOfSilence-v8-Android.apk",
+      packageSizeLabel: "212.1 MB (222,426,888 bytes)",
+      packageSha256: "D71D3245BC51114C512683CEE5B836F9E8EEC784F9FEC119302513E30BF06FDD"
+    }
+  };
+  const platformsMap = cfg.platforms || fallbackPlatforms;
+  let selectedPlatform = /android/i.test(navigator.userAgent || "") && platformsMap.android
+    ? "android"
+    : (platformsMap[cfg.defaultPlatform] ? cfg.defaultPlatform : "windows");
 
-  // Hydrate price, checksum, file metadata
-  document.querySelectorAll(".js-price-tag").forEach((el) => {
-    el.textContent = priceDisplay;
+  function activePlat() {
+    return platformsMap[selectedPlatform] || platformsMap.windows || fallbackPlatforms.windows;
+  }
+
+  function applyPlatformUi() {
+    const plat = activePlat();
+    document.querySelectorAll(".js-platform-option").forEach((btn) => {
+      const match = btn.getAttribute("data-platform") === plat.id;
+      btn.classList.toggle("is-selected", match);
+      btn.setAttribute("aria-pressed", String(match));
+    });
+    document.querySelectorAll(".js-price-tag").forEach((el) => {
+      el.textContent = priceDisplay;
+    });
+    document.querySelectorAll(".js-pkg-name").forEach((el) => {
+      el.textContent = plat.packageFileName;
+    });
+    document.querySelectorAll(".js-pkg-size").forEach((el) => {
+      el.textContent = plat.packageSizeLabel;
+    });
+    document.querySelectorAll(".js-pkg-sha").forEach((el) => {
+      el.textContent = plat.packageSha256;
+    });
+    document.querySelectorAll(".js-edition-text").forEach((el) => {
+      el.textContent = `v8 Grand Expedition — ${plat.label}`;
+    });
+    document.querySelectorAll(".js-selected-badge").forEach((el) => {
+      el.textContent = plat.badge;
+    });
+    document.querySelectorAll(".js-buy-cta-label").forEach((el) => {
+      el.textContent = plat.id === "android" ? "Buy Android APK" : "Buy Windows PC Game";
+    });
+    const dlLink = document.getElementById("workerDownloadLink");
+    if (dlLink) {
+      dlLink.textContent = `Download ${plat.packageFileName}`;
+    }
+  }
+
+  document.querySelectorAll(".js-platform-option").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const next = btn.getAttribute("data-platform");
+      if (next && platformsMap[next]) {
+        selectedPlatform = next;
+        applyPlatformUi();
+        const successBox = document.getElementById("workerSuccessBox");
+        if (successBox) successBox.hidden = true;
+      }
+    });
   });
-  document.querySelectorAll(".js-pkg-name").forEach((el) => {
-    el.textContent = cfg.packageFileName || "GhatsOfSilence-Setup-v8.exe";
-  });
-  document.querySelectorAll(".js-pkg-size").forEach((el) => {
-    el.textContent = cfg.packageSizeLabel || "203.1 MB";
-  });
-  document.querySelectorAll(".js-pkg-sha").forEach((el) => {
-    el.textContent = cfg.packageSha256 || "";
-  });
-  document.querySelectorAll(".js-edition-text").forEach((el) => {
-    el.textContent = cfg.edition || "v8 Grand Expedition — Windows PC (64-bit) Setup";
-  });
+
+  applyPlatformUi();
+
   document.querySelectorAll(".js-publisher").forEach((el) => {
     el.textContent = cfg.publisherName || "CS GROUP (Neeraj Narwariya • eric@7)";
   });
@@ -95,6 +153,7 @@
       try {
         const email = buyerEmailInput ? buyerEmailInput.value.trim() : "";
         const expectedAmountPaise = Math.round((cfg.priceInr || 50) * 100);
+        const chosenPlat = activePlat();
         const [orderRes, RazorpayCtor] = await Promise.all([
           fetch(`${workerApiUrl}/api/create-order`, {
             method: "POST",
@@ -102,6 +161,7 @@
             body: JSON.stringify({
               amount: expectedAmountPaise,
               currency: cfg.currencyCode || "INR",
+              platform: chosenPlat.id,
               email
             })
           }),
@@ -113,14 +173,14 @@
         }
         const orderData = await orderRes.json();
         const orderId = orderData.order_id || orderData.orderId;
-        setWorkerStatus("Complete UPI or card payment in the popup...", false);
+        setWorkerStatus(`Complete ${priceDisplay} UPI/card payment for ${chosenPlat.label}...`, false);
 
         const rzp = new RazorpayCtor({
           key: orderData.keyId,
           amount: orderData.amount,
           currency: orderData.currency,
           name: cfg.gameTitle || "Ghats of Silence",
-          description: cfg.edition || "v8 Grand Expedition (Windows Setup)",
+          description: `${chosenPlat.label} — Option B License`,
           order_id: orderId,
           prefill: email ? { email } : undefined,
           theme: { color: "#d9ab4e" },
@@ -148,6 +208,7 @@
               }
               const verified = await verifyRes.json();
               if (workerDownloadLink && workerSuccessBox) {
+                workerDownloadLink.textContent = `Download ${verified.fileName || chosenPlat.packageFileName}`;
                 workerDownloadLink.href = verified.downloadUrl;
                 workerSuccessBox.hidden = false;
               }
@@ -205,11 +266,12 @@
   // Copy SHA-256 checksum
   document.querySelectorAll(".js-copy-sha").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      const sha = cfg.packageSha256 || "";
+      const plat = activePlat();
+      const sha = plat.packageSha256 || cfg.packageSha256 || "";
       if (!sha) return;
       try {
         await navigator.clipboard.writeText(sha);
-        showToast("SHA-256 checksum copied to clipboard.");
+        showToast(`${plat.packageFileName} SHA-256 copied to clipboard.`);
       } catch (_err) {
         showToast(`SHA-256: ${sha.slice(0, 16)}...`);
       }

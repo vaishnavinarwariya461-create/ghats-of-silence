@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ghats of Silence — v8 Grand Expedition | Official Windows PC Store (₹50)</title>
-  <meta name="description" content="Explore a 1.5 km² Western Ghats rainforest, drive a 4x4 expedition jeep, unlock Hoysala temple ruins, and survive a dynamic monsoon finale. Official Windows 64-bit download for ₹50 INR." />
+  <title>Ghats of Silence — v8 Grand Expedition | Windows PC &amp; Android Store (₹50)</title>
+  <meta name="description" content="Explore a 1.5 km² Western Ghats rainforest, drive a 4x4 expedition jeep, unlock Hoysala temple ruins, and survive a dynamic monsoon finale. Official Windows PC (.exe) &amp; Android (.apk) editions for ₹50 INR." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261230" />
+  <link rel="stylesheet" href="styles.css?v=20261230b" />
 </head>
 <body>
   <header class="site-header" id="top">
@@ -45,8 +45,8 @@
       <div class="container hero-content">
         <div class="hero-copy">
           <div class="pill-row">
-            <span class="badge badge-gold">WINDOWS 10 / 11 (64-BIT)</span>
-            <span class="badge badge-outline">DRM-FREE LOCAL BUILD</span>
+            <span class="badge badge-gold">WINDOWS PC &amp; ANDROID ARM64</span>
+            <span class="badge badge-outline">DRM-FREE LOCAL BUILDS</span>
             <span class="badge badge-outline">BUILT IN GODOT 4.8 + VULKAN</span>
           </div>
 
@@ -54,13 +54,13 @@
           <p class="hero-subtitle">v8 Grand Expedition — Third-Person Action-Adventure</p>
           <p class="hero-lead">
             Venture into a 1.5 km² mist-shrouded Western Ghats valley with explorer Meera and companion Kavya.
-            Cross stone viaducts in a 4x4 expedition jeep, crack ancient Hoysala mechanisms, outmaneuver hostile
-            mercenary squads, and breach the Golden Tusk Citadel before the monsoon breaks.
+            Cross stone viaducts in a 4x4 expedition jeep, aim and fire across open foliage, crack ancient Hoysala mechanisms,
+            and breach the Golden Tusk Citadel — playable natively on Windows PC and Android phones.
           </p>
 
           <div class="hero-actions">
             <button class="btn btn-gold btn-lg js-buy-trigger" type="button">
-              <span>Buy Full PC Game</span>
+              <span class="js-buy-cta-label">Buy Full Game</span>
               <strong class="js-price-tag">₹50</strong>
             </button>
             <a class="btn btn-ghost btn-lg" href="#gallery">View In-Game Captures</a>
@@ -89,13 +89,13 @@
         <aside class="edition-card" aria-label="Edition Summary">
           <div class="edition-media">
             <img src="assets/screenshots/01_basecamp_hud_v8.png" alt="Meera beside the 4x4 Expedition Jeep at Basecamp Bluff with live minimap HUD" />
-            <span class="edition-tag">FULL PC RELEASE</span>
+            <span class="edition-tag js-selected-badge">WINDOWS 10 / 11 (64-BIT)</span>
           </div>
           <div class="edition-body">
             <div class="edition-title-row">
               <div>
                 <h2>Digital Standard Edition</h2>
-                <p class="muted">Single-Click Windows PC Installer</p>
+                <p class="muted js-edition-text">v8 Grand Expedition — Windows PC (64-bit) Setup</p>
               </div>
               <div class="price-box">
                 <span class="price-label">ONE-TIME</span>
@@ -103,21 +103,32 @@
               </div>
             </div>
 
+            <div class="platform-picker" role="group" aria-label="Select Platform Build">
+              <button class="platform-pill is-selected js-platform-option" type="button" data-platform="windows" aria-pressed="true">
+                <strong>Windows PC (.exe)</strong>
+                <small>Win 10/11 64-bit • Installer</small>
+              </button>
+              <button class="platform-pill js-platform-option" type="button" data-platform="android" aria-pressed="false">
+                <strong>Android Mobile (.apk)</strong>
+                <small>Android 10+ ARM64 • Touch HUD</small>
+              </button>
+            </div>
+
             <ul class="check-list">
-              <li>Single standalone installer (<code class="mono js-pkg-name">GhatsOfSilence-Setup-v8.exe</code>) — no zip needed</li>
-              <li>Embedded game runtime with Desktop &amp; Start Menu shortcut — zero DRM</li>
-              <li>Includes Terrain3D high-detail valley, 4x4 Jeep &amp; Monsoon Finale</li>
-              <li>Supports automated UPI, RuPay, Cards &amp; NetBanking once gateway is linked</li>
+              <li>Standalone package (<code class="mono js-pkg-name">GhatsOfSilence-Setup-v8.exe</code>) — zero zip or launcher bloat</li>
+              <li>Native controls: Mouse &amp; Keyboard on PC, Multi-Touch HUD &amp; Virtual Stick on Android</li>
+              <li>Includes Terrain3D valley, weapon aiming/recoil, 4x4 Jeep &amp; Monsoon Finale</li>
+              <li>Unlock chosen platform build automatically via UPI, RuPay, Cards &amp; NetBanking</li>
             </ul>
 
             <button class="btn btn-gold btn-block js-buy-trigger" type="button">
-              Get Ghats of Silence — <span class="js-price-tag">₹50</span> INR
+              <span class="js-buy-cta-label">Buy Windows PC Game</span> — <span class="js-price-tag">₹50</span> INR
             </button>
 
             <div class="checksum-bar">
               <div>
-                <span class="checksum-label">INSTALLER SIZE</span>
-                <strong class="js-pkg-size">203.1 MB</strong>
+                <span class="checksum-label">PACKAGE SIZE</span>
+                <strong class="js-pkg-size">195.6 MB</strong>
               </div>
               <button class="btn-link js-copy-sha" type="button" title="Copy SHA-256 checksum">Copy SHA-256</button>
             </div>
@@ -215,6 +226,11 @@
             <img src="assets/screenshots/07_exe_verified_map.png" alt="Compiled Windows EXE map telemetry" loading="lazy" />
             <span>Live Seals Telemetry</span>
           </button>
+
+          <button class="thumb-card" type="button" data-src="assets/screenshots/08_mobile_touch_and_aiming.png" data-title="Android Mobile Multi-Touch HUD &amp; Rifle Aiming" data-desc="Adaptive Android ARM64 multi-touch thumbstick, drag-to-aim fire trigger, weapon switcher, and upper-body gun-raising stance.">
+            <img src="assets/screenshots/08_mobile_touch_and_aiming.png" alt="Android mobile touch HUD and aiming" loading="lazy" />
+            <span>Mobile Touch HUD</span>
+          </button>
         </div>
       </div>
     </section>
@@ -223,22 +239,22 @@
       <div class="container split-layout">
         <div>
           <div class="section-head compact">
-            <span class="kicker">CONTROLS &amp; COMBAT</span>
-            <h2>PC Keyboard &amp; Mouse Bindings</h2>
-            <p>Responsive third-person shooter, melee/stealth, and vehicle controls tuned specifically for Windows PC.</p>
+            <span class="kicker">PC &amp; MOBILE CONTROLS</span>
+            <h2>Keyboard / Mouse &amp; Android Multi-Touch</h2>
+            <p>Responsive third-person shooting, melee/stealth, and vehicle controls on PC, plus adaptive on-screen controls on Android phones.</p>
           </div>
 
           <div class="controls-table-wrap">
             <table class="spec-table">
               <tbody>
-                <tr><td><kbd>W A S D</kbd></td><td>Move / Steer 4x4 Jeep</td></tr>
-                <tr><td><kbd>Shift</kbd> / <kbd>C</kbd> / <kbd>Space</kbd></td><td>Sprint / Crouch Stealth / Jump</td></tr>
+                <tr><td><kbd>W A S D</kbd> / Thumbstick</td><td>Move / Steer 4x4 Jeep (push outer ring to Sprint)</td></tr>
+                <tr><td><kbd>Shift</kbd> / <kbd>C</kbd> / <kbd>Space</kbd></td><td>Sprint / Crouch Stealth / Jump (Dedicated Mobile Arc Buttons)</td></tr>
                 <tr><td><kbd>Alt</kbd> or <kbd>Ctrl</kbd></td><td>Evade Dodge Roll</td></tr>
-                <tr><td><kbd>E</kbd> / <kbd>F</kbd></td><td>Enter or Exit Jeep &amp; Interact / Grapple Swing</td></tr>
-                <tr><td><kbd>RMB</kbd> / <kbd>LMB</kbd> / <kbd>R</kbd></td><td>Aim Down Sights / Fire Weapon / Reload</td></tr>
-                <tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td>Pistol / Rifle / Combat Shotgun</td></tr>
+                <tr><td><kbd>E</kbd> / <kbd>F</kbd></td><td>Enter/Exit Jeep &amp; Context Use / Grapple Swing</td></tr>
+                <tr><td><kbd>RMB</kbd> / <kbd>LMB</kbd> / <kbd>R</kbd></td><td>Aim Raise / Fire Weapon (Drag-to-Aim on Mobile) / Reload</td></tr>
+                <tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td>Pistol / Rifle / Shotgun (Quick Switcher Chip on Mobile)</td></tr>
                 <tr><td><kbd>G</kbd> / <kbd>Q</kbd> / <kbd>H</kbd></td><td>Throw Grenade / Bandage Heal / Flashlight</td></tr>
-                <tr><td><kbd>M</kbd> / <kbd>Esc</kbd></td><td>Tactical Map &amp; GPS Pin / Pause Menu</td></tr>
+                <tr><td><kbd>M</kbd> / <kbd>Esc</kbd></td><td>Tactical Map &amp; Tap-to-Pin GPS / Pause Menu</td></tr>
               </tbody>
             </table>
           </div>
@@ -246,29 +262,26 @@
 
         <div id="specs">
           <div class="section-head compact">
-            <span class="kicker">PC REQUIREMENTS &amp; INSTALL</span>
-            <h2>System Specs &amp; Offline Play</h2>
-            <p>Tested at 100 FPS in the exported standalone Windows build on an RTX 3050 (6 GB) laptop configuration.</p>
+            <span class="kicker">SYSTEM SPECS &amp; INSTALL</span>
+            <h2>Windows PC &amp; Android Mobile Specs</h2>
+            <p>Forward+ Vulkan on desktop GPUs (75–100 FPS on RTX 3050 6 GB) and auto-tuned Performance Mobile Vulkan on Android ARM64.</p>
           </div>
 
           <div class="spec-cards">
             <div class="spec-card">
-              <h3>Tested Target Hardware</h3>
+              <h3>Supported Hardware</h3>
               <ul>
-                <li><strong>OS:</strong> Windows 10 / 11 (64-bit)</li>
-                <li><strong>CPU:</strong> Intel Core i5 (10th Gen+) or Ryzen 5</li>
-                <li><strong>GPU:</strong> NVIDIA GeForce RTX 3050 (6 GB) or Vulkan 1.2 GPU (~1.2 GB VRAM used)</li>
-                <li><strong>RAM:</strong> 16 GB System Memory (8 GB Minimum)</li>
-                <li><strong>Storage:</strong> 350 MB free SSD/HDD space</li>
+                <li><strong>Windows PC:</strong> Win 10/11 (64-bit), Core i5 / Ryzen 5, 8–16 GB RAM, Vulkan 1.2 GPU (GTX 1650 / RTX 3050+), 350 MB free</li>
+                <li><strong>Android Mobile:</strong> Android 10+ (64-bit ARM64), Snapdragon / Dimensity Vulkan GPU, 4 GB+ RAM, ~350 MB free</li>
               </ul>
             </div>
 
             <div class="spec-card">
-              <h3>3-Step Download &amp; Install</h3>
+              <h3>Download &amp; Install Guide</h3>
               <ol>
-                <li>Complete your automated <strong>₹50 INR</strong> purchase via the authorized checkout link.</li>
-                <li>Run <code class="mono">GhatsOfSilence-Setup-v8.exe</code> and follow the quick Setup Wizard (no manual zip extraction or loose files required).</li>
-                <li>Click the <strong>Ghats of Silence</strong> Desktop or Start Menu shortcut and play offline.</li>
+                <li>Select <strong>Windows PC (.exe)</strong> or <strong>Android Mobile (.apk)</strong> and pay <strong>₹50 INR</strong> via UPI / Card.</li>
+                <li><strong>Windows:</strong> Run <code class="mono">GhatsOfSilence-Setup-v8.exe</code> to create Desktop &amp; Start Menu shortcuts.</li>
+                <li><strong>Android:</strong> Open <code class="mono">GhatsOfSilence-v8-Android.apk</code>, allow installing unknown apps, and launch offline.</li>
               </ol>
             </div>
           </div>
@@ -311,13 +324,24 @@
   <div class="modal-backdrop" id="buyModal" hidden role="dialog" aria-modal="true" aria-labelledby="buyModalTitle">
     <div class="modal-card">
       <button class="modal-close" type="button" data-close-modal="buyModal" aria-label="Close modal">✕</button>
-      <span class="badge badge-gold">OFFICIAL WINDOWS EDITION</span>
+      <span class="badge badge-gold js-selected-badge">WINDOWS 10 / 11 (64-BIT)</span>
       <h2 id="buyModalTitle">Purchase Ghats of Silence (v8.0)</h2>
-      <p class="muted modal-edition js-edition-text">v8 Grand Expedition — Windows PC (64-bit)</p>
+      <p class="muted modal-edition js-edition-text">v8 Grand Expedition — Windows PC (64-bit) Setup</p>
+
+      <div class="platform-picker" role="group" aria-label="Choose Edition Build Before Checkout">
+        <button class="platform-pill is-selected js-platform-option" type="button" data-platform="windows" aria-pressed="true">
+          <strong>Windows PC (.exe)</strong>
+          <small>Win 10/11 64-bit Installer</small>
+        </button>
+        <button class="platform-pill js-platform-option" type="button" data-platform="android" aria-pressed="false">
+          <strong>Android Mobile (.apk)</strong>
+          <small>Android 10+ ARM64 APK</small>
+        </button>
+      </div>
 
       <div class="order-summary">
         <div>
-          <span>Digital License + Windows Setup Installer</span>
+          <span>Single-Platform Digital License</span>
           <small class="mono js-pkg-name">GhatsOfSilence-Setup-v8.exe</small>
         </div>
         <strong class="price-highlight js-price-tag">₹50</strong>
@@ -351,8 +375,8 @@
 
       <div class="modal-meta">
         <div>
-          <span>Installer Size</span>
-          <strong class="js-pkg-size">203.1 MB (212,942,645 bytes)</strong>
+          <span>Package Size</span>
+          <strong class="js-pkg-size">195.6 MB (205,092,214 bytes)</strong>
         </div>
         <div>
           <span>Official Support</span>
@@ -360,7 +384,7 @@
         </div>
         <div>
           <span>SHA-256 Checksum</span>
-          <code class="mono small-hash js-pkg-sha">D7135ED058D5FFDA0F01EC19B66510C918D083413575437A2C98D133FE11D834</code>
+          <code class="mono small-hash js-pkg-sha">702371474008A3DF9177992E93B645A186C110F955C200B13567E81B5A90D350</code>
         </div>
       </div>
 
@@ -378,16 +402,16 @@
       <h2 id="termsModalTitle">Purchase Terms, EULA &amp; Third-Party Credits</h2>
       <div class="terms-scroll">
         <h3>1. Digital Purchase &amp; License Grant</h3>
-        <p>Purchasing <em>Ghats of Silence (v8 Grand Expedition)</em> for <strong>₹50 INR</strong> grants a personal, non-exclusive, non-transferable license to download, install, and execute the compiled Windows 64-bit game on PC hardware you own or operate.</p>
-        <p>Redistributing, uploading, reselling, mirroring, or reverse-engineering/extracting assets or scripts from the executable is prohibited.</p>
+        <p>Purchasing <em>Ghats of Silence (v8 Grand Expedition)</em> for <strong>₹50 INR</strong> grants a personal, non-exclusive, non-transferable license to download, install, and execute the chosen compiled build (<strong>Windows PC 64-bit</strong> <code class="mono">.exe</code> or <strong>Android ARM64</strong> <code class="mono">.apk</code>) on hardware you own or operate.</p>
+        <p>Redistributing, uploading, reselling, mirroring, or reverse-engineering/extracting assets or scripts from the executable or APK is prohibited.</p>
 
         <h3>2. Offline Play &amp; Checksum Integrity</h3>
-        <p>No launcher, account wall, or online activation is required once installed. Compare your installer with the official SHA-256 digest displayed on this page before running <code class="mono">GhatsOfSilence-Setup-v8.exe</code>. For purchase or installation assistance, contact <a class="js-support-link" href="mailto:nnote2331@gmail.com">nnote2331@gmail.com</a>.</p>
+        <p>No launcher, account wall, or online activation is required once installed. Compare your package with the official SHA-256 digest displayed on this page before running <code class="mono">GhatsOfSilence-Setup-v8.exe</code> or <code class="mono">GhatsOfSilence-v8-Android.apk</code>. For purchase or installation assistance, contact <a class="js-support-link" href="mailto:nnote2331@gmail.com">nnote2331@gmail.com</a>.</p>
 
         <h3>3. Open-Source &amp; CC0 Attributions</h3>
         <ul>
           <li><strong>Godot Engine 4.8</strong> — MIT License</li>
-          <li><strong>Terrain3D (TokisanGames)</strong> — MIT License (<code class="mono">libterrain.windows.release.x86_64.dll</code>)</li>
+          <li><strong>Terrain3D (TokisanGames)</strong> — MIT License (<code class="mono">libterrain.windows.release.x86_64.dll</code> &amp; <code class="mono">libterrain.android.release.arm64.so</code>)</li>
           <li><strong>Poly Haven &amp; Quaternius Assets</strong> — CC0 1.0 Universal Public Domain Dedication</li>
           <li><strong>VitruvianGodot &amp; Original GDScript Systems</strong> — CC0 / MIT &amp; Publisher Original Code</li>
         </ul>
@@ -412,7 +436,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-  <script src="store-config.js?v=20261230"></script>
-  <script src="app.js?v=20261230"></script>
+  <script src="store-config.js?v=20261230b"></script>
+  <script src="app.js?v=20261230b"></script>
 </body>
 </html>

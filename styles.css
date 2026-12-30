@@ -1025,3 +1025,57 @@ kbd {
   display: grid;
   gap: 8px;
 }
+
+/* Option B Platform Selector (Windows PC vs Android Mobile) */
+.platform-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.platform-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border-soft);
+  background: rgba(11, 15, 13, 0.72);
+  color: var(--muted);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.14s ease;
+}
+
+.platform-pill strong {
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.platform-pill small {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.platform-pill:hover {
+  border-color: var(--border);
+  transform: translateY(-1px);
+}
+
+.platform-pill.is-selected {
+  border-color: var(--gold);
+  background: linear-gradient(180deg, rgba(217, 171, 78, 0.18), rgba(217, 171, 78, 0.06));
+  box-shadow: 0 0 0 1px rgba(217, 171, 78, 0.35);
+}
+
+.platform-pill.is-selected strong {
+  color: var(--gold-bright);
+}
+
+@media (max-width: 520px) {
+  .platform-picker {
+    grid-template-columns: 1fr;
+  }
+}

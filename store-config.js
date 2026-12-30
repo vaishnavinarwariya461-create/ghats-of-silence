@@ -9,7 +9,7 @@
  */
 window.STORE_CONFIG = {
   gameTitle: "Ghats of Silence",
-  edition: "v8 Grand Expedition — Windows PC (64-bit) Setup",
+  edition: "v8 Grand Expedition — Windows PC (64-bit) & Android (ARM64)",
   priceInr: 50,
   currencySymbol: "₹",
   currencyCode: "INR",
@@ -30,10 +30,32 @@ window.STORE_CONFIG = {
    */
   checkoutUrl: "",
 
+  defaultPlatform: "windows",
+  platforms: {
+    windows: {
+      id: "windows",
+      label: "Windows PC (64-bit) Setup",
+      shortLabel: "Windows PC (.exe)",
+      badge: "WINDOWS 10 / 11 (64-BIT)",
+      packageFileName: "GhatsOfSilence-Setup-v8.exe",
+      packageSizeLabel: "195.6 MB (205,092,214 bytes)",
+      packageSha256: "702371474008A3DF9177992E93B645A186C110F955C200B13567E81B5A90D350"
+    },
+    android: {
+      id: "android",
+      label: "Android Mobile (ARM64) APK",
+      shortLabel: "Android Mobile (.apk)",
+      badge: "ANDROID 10+ (ARM64 VULKAN)",
+      packageFileName: "GhatsOfSilence-v8-Android.apk",
+      packageSizeLabel: "212.1 MB (222,426,888 bytes)",
+      packageSha256: "D71D3245BC51114C512683CEE5B836F9E8EEC784F9FEC119302513E30BF06FDD"
+    }
+  },
+
   packageFileName: "GhatsOfSilence-Setup-v8.exe",
-  packageSizeLabel: "203.1 MB (212,942,645 bytes)",
+  packageSizeLabel: "195.6 MB (205,092,214 bytes)",
   packageVersion: "v8.0",
-  packageSha256: "D7135ED058D5FFDA0F01EC19B66510C918D083413575437A2C98D133FE11D834",
+  packageSha256: "702371474008A3DF9177992E93B645A186C110F955C200B13567E81B5A90D350",
 
   publisherName: "CS GROUP (Neeraj Narwariya • eric@7)",
   supportEmail: "nnote2331@gmail.com",
