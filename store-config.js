@@ -21,7 +21,7 @@ window.STORE_CONFIG = {
    *   Deploy C:\GhatsOfSilence\checkout-worker and paste your live Worker base URL below
    *   e.g. "https://ghats-of-silence-checkout.yourname.workers.dev"
    */
-  workerApiUrl: "",
+  workerApiUrl: "https://ghats-of-silence-checkout.cs-group-neeraj.workers.dev",
 
   /**
    * Option B — Hosted Checkout Page Fallback:

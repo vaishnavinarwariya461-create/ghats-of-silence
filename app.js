@@ -94,18 +94,25 @@
       setWorkerStatus("Creating secure ₹50 order...", false);
       try {
         const email = buyerEmailInput ? buyerEmailInput.value.trim() : "";
+        const expectedAmountPaise = Math.round((cfg.priceInr || 50) * 100);
         const [orderRes, RazorpayCtor] = await Promise.all([
           fetch(`${workerApiUrl}/api/create-order`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email })
+            body: JSON.stringify({
+              amount: expectedAmountPaise,
+              currency: cfg.currencyCode || "INR",
+              email
+            })
           }),
           loadRazorpaySdk()
         ]);
         if (!orderRes.ok) {
-          throw new Error("Could not initialize ₹50 order with checkout server.");
+          const errPayload = await orderRes.json().catch(() => null);
+          throw new Error(errPayload?.error || "Could not initialize ₹50 order with checkout server.");
         }
         const orderData = await orderRes.json();
+        const orderId = orderData.order_id || orderData.orderId;
         setWorkerStatus("Complete UPI or card payment in the popup...", false);
 
         const rzp = new RazorpayCtor({
@@ -114,7 +121,7 @@
           currency: orderData.currency,
           name: cfg.gameTitle || "Ghats of Silence",
           description: cfg.edition || "v8 Grand Expedition (Windows Setup)",
-          order_id: orderData.orderId,
+          order_id: orderId,
           prefill: email ? { email } : undefined,
           theme: { color: "#d9ab4e" },
           modal: {
@@ -136,7 +143,8 @@
                 })
               });
               if (!verifyRes.ok) {
-                throw new Error("Payment verification failed. Contact nnote2331@gmail.com with your receipt.");
+                const verifyErrJson = await verifyRes.json().catch(() => null);
+                throw new Error(verifyErrJson?.error || "Payment verification failed. Contact nnote2331@gmail.com with your receipt.");
               }
               const verified = await verifyRes.json();
               if (workerDownloadLink && workerSuccessBox) {
@@ -151,6 +159,11 @@
               workerPayBtn.disabled = false;
             }
           }
+        });
+        rzp.on("payment.failed", (failedResp) => {
+          const reason = failedResp?.error?.description || failedResp?.error?.reason || "Payment failed. Please try again.";
+          setWorkerStatus(`Payment failed: ${reason}`, true);
+          workerPayBtn.disabled = false;
         });
         rzp.open();
       } catch (err) {
