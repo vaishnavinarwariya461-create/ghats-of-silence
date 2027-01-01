@@ -38,8 +38,8 @@ window.STORE_CONFIG = {
       shortLabel: "Windows PC (.exe)",
       badge: "WINDOWS 10 / 11 (64-BIT)",
       packageFileName: "GhatsOfSilence-Setup-v8.exe",
-      packageSizeLabel: "195.3 MB (204,757,757 bytes)",
-      packageSha256: "04FD248149E6457F3CA5E3D96BEB7FCB96F1BDE52053B030EC9FC7F94E90BD12"
+      packageSizeLabel: "195.3 MB (204,798,303 bytes)",
+      packageSha256: "588026AB254D62130748A2F9455D5897500395F774B1505D1BD7F51E06EC9E38"
     },
     android: {
       id: "android",
@@ -47,15 +47,15 @@ window.STORE_CONFIG = {
       shortLabel: "Android Mobile (.apk)",
       badge: "ANDROID 10+ (ARM64 VULKAN)",
       packageFileName: "GhatsOfSilence-v8-Android.apk",
-      packageSizeLabel: "212.2 MB (222,458,156 bytes)",
-      packageSha256: "BCD9B717FE6A4F2D9496FE324AEA9E9E3E83F5295B1F824E94EBF042D76A9DAF"
+      packageSizeLabel: "212.2 MB (222,486,828 bytes)",
+      packageSha256: "E140FE88AF978B7E418B990297A2D923F2F74A59A0F5161F2E4BF2A5DD694C84"
     }
   },
 
   packageFileName: "GhatsOfSilence-Setup-v8.exe",
-  packageSizeLabel: "195.3 MB (204,757,757 bytes)",
-  packageVersion: "v8.1",
-  packageSha256: "04FD248149E6457F3CA5E3D96BEB7FCB96F1BDE52053B030EC9FC7F94E90BD12",
+  packageSizeLabel: "195.3 MB (204,798,303 bytes)",
+  packageVersion: "v8.2",
+  packageSha256: "588026AB254D62130748A2F9455D5897500395F774B1505D1BD7F51E06EC9E38",
 
   publisherName: "CS GROUP (Neeraj Narwariya • eric@7)",
   supportEmail: "nnote2331@gmail.com",

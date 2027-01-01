@@ -6,8 +6,8 @@ This repository hosts the public storefront and showcase website for **Ghats of 
 - **Support Email:** `nnote2331@gmail.com`
 - **Editions:** `v8 Grand Expedition (Windows PC .exe & Android ARM64 .apk — Option B per-platform checkout)`
 - **Price:** ₹50 INR per platform license (DRM-free offline play)
-- **Windows Setup (`GhatsOfSilence-Setup-v8.exe`) SHA-256:** `04FD248149E6457F3CA5E3D96BEB7FCB96F1BDE52053B030EC9FC7F94E90BD12`
-- **Android APK (`GhatsOfSilence-v8-Android.apk`) SHA-256:** `BCD9B717FE6A4F2D9496FE324AEA9E9E3E83F5295B1F824E94EBF042D76A9DAF`
+- **Windows Setup (`GhatsOfSilence-Setup-v8.exe`) SHA-256:** `588026AB254D62130748A2F9455D5897500395F774B1505D1BD7F51E06EC9E38`
+- **Android APK (`GhatsOfSilence-v8-Android.apk`) SHA-256:** `E140FE88AF978B7E418B990297A2D923F2F74A59A0F5161F2E4BF2A5DD694C84`
 
 ## Notice Regarding Game Binaries
 The commercial AES-256 encrypted Windows installer (`GhatsOfSilence-Setup-v8.exe`), Android APK (`GhatsOfSilence-v8-Android.apk`), and game project source files are intentionally **not** stored in this public repository.
